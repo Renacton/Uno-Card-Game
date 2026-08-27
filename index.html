@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNO Card Game</title>
+  <meta name="description" content="Play UNO online — a stunning browser-based card game with smooth animations and AI opponents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Color Picker Modal -->
+  <div id="color-picker" class="modal-overlay hidden">
+    <div class="modal-glass color-picker-panel">
+      <h2 class="modal-title">Choose a Color</h2>
+      <div class="color-grid">
+        <button class="color-btn" data-color="red">
+          <div class="color-swatch" style="background: linear-gradient(135deg,#FF6B5B,#E8392A);"></div>
+          <span>Red</span>
+        </button>
+        <button class="color-btn" data-color="yellow">
+          <div class="color-swatch" style="background: linear-gradient(135deg,#FFE14D,#F5C518);"></div>
+          <span>Yellow</span>
+        </button>
+        <button class="color-btn" data-color="green">
+          <div class="color-swatch" style="background: linear-gradient(135deg,#36D47A,#1DA462);"></div>
+          <span>Green</span>
+        </button>
+        <button class="color-btn" data-color="blue">
+          <div class="color-swatch" style="background: linear-gradient(135deg,#4DA3FF,#1A73E8);"></div>
+          <span>Blue</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNO Callout -->
+  <div id="uno-banner" class="uno-banner hidden">UNO!</div>
+
+  <!-- Win Screen -->
+  <div id="win-screen" class="modal-overlay hidden">
+    <div id="win-confetti"></div>
+    <div class="modal-glass win-panel">
+      <div class="win-trophy" id="win-trophy">🏆</div>
+      <h1 class="win-title" id="win-title">You Win!</h1>
+      <p class="win-subtitle" id="win-subtitle">Congratulations, you're the UNO champion!</p>
+      <div class="win-actions">
+        <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+        <button id="main-menu-btn" class="btn btn-ghost">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Phaser 3 -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+  <!-- Utilities -->
+  <script src="js/utils/CardRenderer.js"></script>
+  <script src="js/utils/SoundManager.js"></script>
+  <!-- Game Logic -->
+  <script src="js/game/Deck.js"></script>
+  <script src="js/game/Rules.js"></script>
+  <script src="js/game/AI.js"></script>
+  <script src="js/game/GameState.js"></script>
+  <!-- Scenes -->
+  <script src="js/scenes/BootScene.js"></script>
+  <script src="js/scenes/MenuScene.js"></script>
+  <script src="js/scenes/GameScene.js"></script>
+  <!-- Entry Point -->
+  <script src="js/main.js"></script>
+</body>
+</html>
